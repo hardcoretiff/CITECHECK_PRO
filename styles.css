@@ -1,0 +1,57 @@
+/* styles.css – CiteCheck Pro
+ *
+ * This stylesheet defines the visual cues that are applied to
+ * citations detected by the content script.  It uses simple colours
+ * and border styles to help users quickly distinguish between
+ * unverified citations, citations undergoing verification, valid
+ * citations and hallucinated/invalid citations.
+ */
+
+/* Pending citations have a light yellow background and a dashed underline to
+ * draw attention without being intrusive.  The cursor changes to a
+ * pointer to indicate the element is interactive.
+ */
+.citecheck-pro-citation-pending {
+  cursor: pointer;
+  background-color: #fffcda; /* pale yellow */
+  border-bottom: 2px dashed #ffa500; /* orange dashed underline */
+  font-weight: 500;
+  padding: 1px 3px;
+  transition: background-color 0.3s;
+}
+
+/* While checking, the span signals a process is underway with a blue
+ * background and solid underline.  Italic text suggests a temporary
+ * state.
+ */
+.citecheck-pro-checking {
+  cursor: wait;
+  background-color: #e0f0ff; /* light blue */
+  border-bottom: 2px solid #3366ff;
+  font-style: italic;
+}
+
+/* Verified valid citations are highlighted green.  Bold text and a
+ * solid border reinforce that the citation is good law.  The cursor
+ * indicates the user can hover for more details (via the title
+ * attribute).
+ */
+.citecheck-pro-valid {
+  cursor: help;
+  background-color: #e6ffe6;
+  border-bottom: 2px solid #008000;
+  font-weight: bold;
+  color: #004d00;
+}
+
+/* Citations deemed hallucinations or invalid are marked with a red
+ * background and border.  This strong visual cue warns the user
+ * against relying on the cited authority.
+ */
+.citecheck-pro-hallucination {
+  cursor: help;
+  background-color: #ffe6e6;
+  border-bottom: 2px solid #cc0000;
+  font-weight: bold;
+  color: #800000;
+}
